@@ -2,48 +2,47 @@
 
 [English](README.md) · **Português brasileiro**
 
-### O framework PHP. Sem PHP. Sem supervisão de um adulto.
+### A elegância do Laravel. A paz de espírito de mexer com ponteiro.
 
-**Rotas expressivas. Models fluentes. Comportamento indefinido com roadmap de produto.**
+**Rotas expressivas, models fluentes e a possibilidade de descobrir o que é um core dump numa terça-feira.**
 
-Laravel C traz a experiência de desenvolvimento que você ama para uma linguagem em que uma variável pode sobreviver ao próprio direito de existir. Mantivemos os controllers, os models e a marca Artisan. Trocamos o garbage collector pela responsabilidade individual.
+O Laravel C tem uma proposta simples: trazer o conforto do Laravel para uma linguagem em que a memória é sua. O problema também.
 
-O C é de **Como isso foi aprovado?**
+Tem controller, tem `User.find(1)`, tem Artisan. Só não tem ninguém passando atrás de você para recolher a memória que ficou no chão.
 
-> **Paródia independente. Executável de verdade. Um endpoint que realmente funciona.**
-> Este projeto não tem vínculo com o Laravel nem é endossado por seus mantenedores. As piadas são ambiciosas. A implementação é propositalmente pequena.
+O C é de **Confia**.
 
-## Como chegamos até aqui
+> É uma paródia independente, sem vínculo com o Laravel ou seus mantenedores. O servidor funciona, o endpoint consulta o banco e o benchmark roda de verdade. A parte delirante ficou por conta do planejamento estratégico.
 
-Este projeto foi inspirado no **[pihedy/laravel-cobol](https://github.com/pihedy/laravel-cobol)**, que nos deu a ideia de levar a experiência do Laravel para uma linguagem que tinha outros planos.
+## De quem foi essa ideia?
 
-Depois de ver Laravel em COBOL, fizemos a única pergunta que uma equipe de engenharia responsável poderia fazer:
+Vimos o **[pihedy/laravel-cobol](https://github.com/pihedy/laravel-cobol)** e pensamos: “Se fizeram em COBOL, dá para fazer em C”.
 
-**E se o framework também pudesse derrubar o framework?**
+Até aí, tudo bem. O problema foi abrir o editor em vez de fechar a aba.
 
-Os créditos pela inspiração vão para aquele projeto. Este repositório contém uma implementação independente em C e um incidente completamente separado esperando para acontecer.
+A inspiração veio de lá. O código daqui é uma implementação independente em C. Cada projeto responde pelos próprios ponteiros e pelas próprias escolhas de vida.
 
-## O futuro é alocado manualmente
+## Mas por que C?
 
-Você já confia no C para cuidar do sistema operacional, do banco de dados e do compilador. Certamente ele dá conta de buscar um usuário.
+Porque faltava emoção no CRUD.
 
-Laravel C tem visão full stack e orçamento de um endpoint. Nossa arquitetura percorre a pilha inteira. Às vezes, passa do final dela.
+Você cria uma rota, busca um usuário e devolve um JSON. A experiência é familiar. De vez em quando, também precisa lembrar quem é dono da memória. É o tipo de proximidade com a máquina que nenhum programa de integração de equipe consegue oferecer.
 
-| Necessidade do negócio | Nossa solução |
+| Você pediu | A gente entregou |
 |---|---|
-| Felicidade de quem desenvolve | `Route.get(...)` |
-| Acesso elegante aos dados | `User.find(1)` |
-| Escalabilidade horizontal | Quatro processos combinando de se ignorar |
-| Gerenciamento de memória | Responsabilidade direta. Consequências diretas. |
-| Serverless | Uma meta. Um ponteiro ruim o suficiente elimina o servidor. |
-| Cloud native | Está tudo no Docker, então os ponteiros têm moradia. |
-| Pronto para IA | Um agente escreveu C. Um humano autorizou o daemon do Docker. |
-| Abstrações de custo zero | A fatura chega durante o debugging. |
-| Suporte enterprise | Abra uma issue. Faremos uma expressão de preocupação. |
+| Uma rota bonita | `Route.get(...)` |
+| Um model fácil de usar | `User.find(1)` |
+| Escalabilidade | Quatro processos, cada um cuidando da própria vida |
+| Gerenciamento de memória | Agora é com você, campeão |
+| Serverless | Com o ponteiro errado, o servidor some mesmo |
+| Uma solução moderna | Colocamos no Docker. Discussão encerrada. |
+| IA no projeto | A IA escreveu C e alguém clicou em “permitir” |
+| Custo zero | O custo aparece quando você abre o debugger |
+| Suporte enterprise | Pode abrir issue. A preocupação é garantida. |
 
-## Instale as consequências
+## Quero rodar essa ideia duvidosa
 
-Você precisa de Docker Engine, Compose v2 e um shell POSIX. Make é opcional. Os containers trazem os compiladores, o PHP, o PostgreSQL e o gerador de carga. O primeiro build baixa as dependências; os seguintes baixam o que restou do seu otimismo.
+Precisa de Docker Engine, Compose v2 e um shell POSIX. Se tiver Make, são três comandos:
 
 ```sh
 make up
@@ -51,19 +50,23 @@ make smoke
 make bench
 ```
 
-- **C:** <http://localhost:8080/api/users/1>
-- **PHP, nosso grupo de controle:** <http://localhost:8081/api/users/1>
+O primeiro sobe o ambiente. O segundo confere se as APIs funcionam. O terceiro passa uns 12 minutos transformando a piada em planilha.
 
-Os dois retornam o mesmo usuário do PostgreSQL:
+As duas aplicações ficam disponíveis em:
+
+- **Laravel C:** <http://localhost:8080/api/users/1>
+- **Laravel PHP, para comparar:** <http://localhost:8081/api/users/1>
+
+Os dois endpoints buscam o mesmo registro no PostgreSQL e retornam:
 
 ```json
 {"id":1,"name":"Taylor","email":"taylor@example.com"}
 ```
 
-Não precisa instalar PHP, Composer ou ferramentas de C na máquina. Containerizamos a discussão inteira.
+Os containers já trazem compilador, PHP, Composer, PostgreSQL e gerador de carga. Você não precisa instalar essas ferramentas na máquina. O primeiro build demora um pouco porque ainda não inventamos dependência por telepatia.
 
 <details>
-<summary>Tenho Docker, mas me recuso a instalar Make por uma questão de princípios.</summary>
+<summary>Não tenho Make. Já não chega o C?</summary>
 
 ```sh
 docker compose up --build -d --wait
@@ -75,75 +78,81 @@ docker compose down
 
 </details>
 
-`make down` para o ambiente e preserva o volume do banco. As portas ficam vinculadas ao localhost. As credenciais e a chave da aplicação no Compose são dados descartáveis do ambiente de benchmark.
+Para parar, use `make down`. O volume do banco fica salvo. As portas são expostas só no localhost, e as credenciais e a chave da aplicação no Compose são próprias desse ambiente descartável de benchmark.
 
-## Rotas expressivas, agora com arquivos de cabeçalho
+## Pelo menos a rota ficou bonita
 
 ```c
 // routes/api.c
 return Route.get("/api/users/{id}", UserController.show);
 ```
 
-Essa declaração de rota funciona de verdade. O ponteiro de função agora tem cargo no LinkedIn.
+É C de verdade. Por trás da fachada tem um ponteiro de função, mas ele está de camisa social e atende por `Route`.
 
-## Eloquent, depois do corte de orçamento
+## Tem até um Eloquent de bolso
 
-A definição inteira do model:
+O model inteiro é isto:
 
 ```c
 // app/Models/User.c
 MODEL(User, "users", "id, name, email");
 ```
 
-O controller pode retorná-lo diretamente:
+No controller:
 
 ```c
 respond_model(request, User.find(id));
 ```
 
-Ou você pode abraçar a experiência fluente:
+Se quiser encadear a consulta:
 
 ```c
 respond_model(request, User.query().where("id", 1).first());
 ```
 
-C não suporta `User::find(1)`, então usamos `User.find(1)`. Remover um dos dois-pontos reduziu o custo de pontuação em 50%. O departamento de relações com investidores já foi comunicado.
+Só não ficou `User::find(1)` porque C não aceita `::`. Ficou `User.find(1)` e ninguém precisou marcar uma reunião para resolver isso.
 
-`respond_model` consome o resultado. Quando você usar um resultado diretamente, libere-o:
+`respond_model` usa o resultado para montar a resposta e libera seus atributos. Se você pegar o resultado para usar por conta própria, precisa liberá-lo depois:
 
 ```c
 ModelResult user = User.find(1);
 
-// Admire seus atributos hidratados.
+// Use os atributos. Depois, devolva a memória.
 model_release(&user);
 ```
 
-O ORM suporta `find`, um único predicado inteiro sobre `id` e `first`. Não há escrita, relacionamentos ou filtros arbitrários. Cada thread tem uma única cadeia fluente imediata; termine uma antes de começar outra. `find` é independente dessa cadeia. [Contrato real da API, em inglês](docs/API.md).
+O ORM faz o mínimo necessário: `find`, filtro por um único `id` inteiro e `first`. Não faz escrita, relacionamentos ou filtros arbitrários. Cada thread guarda uma consulta fluente por vez: termine a cadeia antes de começar outra, sem manter dois builders em paralelo. `find` não altera essa cadeia.
 
-## Ter todas as funcionalidades é um estado de espírito
+O endpoint aceita IDs inteiros positivos de 32 bits. Retorna `200` quando encontra o usuário, `400` para ID inválido, `404` para rota ou usuário inexistente, `405` para método não suportado e `503` se o banco estiver indisponível.
 
-| Funcionalidade | Status na engenharia | Status no marketing |
+[Detalhes da API, em inglês](docs/API.md).
+
+## O que funciona e o que já está no slide
+
+| Recurso | O que existe no código | O que vai na apresentação |
 |---|---|---|
-| Rotas GET expressivas | Implementadas com um parâmetro `{id}` no final | Revolução do roteamento |
-| Controllers | Implementados | O MVC foi salvo |
-| Models de leitura | Implementados | Eloquent, espiritualmente |
-| PostgreSQL | Consultas parametrizadas reais via libpq | Sinergia de dados alcançada |
-| JSON | Serialização real via json-c | Liderança de pensamento estruturado |
-| Artisan | `serve`, `list`, `--version` | Uma plataforma de produtividade |
-| Suíte de benchmark | Real, reproduzível e valida cada resposta | Um gráfico com consequências |
-| Blade | Não implementado | Estratégia de strings em análise |
-| Filas | Não implementadas | Toda requisição já espera alguma coisa |
-| Autenticação | Não implementada | Por favor, não coloque isso na internet |
-| Garbage collector | Não implementado | Sem palpites não solicitados sobre memória |
-| Segundo endpoint | Não implementado | Aguardando a rodada Série A |
+| Rotas GET | Um parâmetro `{id}` no final da rota | Repensamos a web |
+| Controllers | Funcionam | Reinventamos o MVC |
+| Models | Consultas de leitura | Eloquent com foco no essencial |
+| PostgreSQL | Consultas parametrizadas via libpq | Plataforma de dados |
+| JSON | Serialização via json-c | Ecossistema de integrações |
+| Artisan | `serve`, `list` e `--version` | Ferramentas que multiplicam a produtividade |
+| Benchmark | Testa os dois projetos e valida cada resposta | O gráfico que vai fechar o investimento |
+| Blade | Ainda não tem | Está sendo avaliado pelo time de produto |
+| Filas | Ainda não tem | Já temos bastante coisa para depois |
+| Autenticação | Ainda não tem | Vamos falar de outro assunto? |
+| Garbage collector | Não tem | Autonomia para quem desenvolve |
+| Segundo endpoint | Ainda não tem | Precisamos contratar |
 
-O parsing HTTP é feito pelo libevent. As conexões com PostgreSQL são criadas depois do fork e reutilizadas por cada worker. O roteamento, a hidratação dos models e as consultas ao banco são reais. É uma aplicação pequena com conveniências de framework; não substitui o Laravel.
+O HTTP é tratado pelo libevent. Cada worker cria sua conexão com o PostgreSQL depois do fork e a reutiliza nas requisições. O roteamento, a leitura do banco e a hidratação dos models estão implementados.
 
-## Fizemos benchmark da piada
+É uma aplicação pequena, com algumas facilidades de framework. O Laravel continua fazendo muito mais coisa. Aqui a gente busca um usuário e fala sobre isso com uma confiança desproporcional.
 
-Poderíamos ter digitado um número grande em uma tabela. Em vez disso, escrevemos um script para o gerador de carga e demos uma cota de CPU ao banco. O departamento de README achou pouco produtivo.
+## A piada foi longe e ganhou benchmark
 
-A [primeira execução completa](benchmarks/2026-12-04/report.md) mediu `GET /api/users/1` com consulta real ao PostgreSQL, Nginx na frente das duas aplicações, quatro workers por aplicação e Laravel PHP usando Eloquent com PHP-FPM e OPcache.
+Resolvemos medir. Afinal, depois de escrever um ORM em C para buscar um único usuário, gastar mais 12 minutos no teste parecia bastante razoável.
+
+A [primeira execução completa](benchmarks/2026-12-04/report.md) usou o endpoint `GET /api/users/1`, com uma consulta real ao PostgreSQL por requisição. Havia Nginx na frente dos dois projetos e quatro workers por aplicação. O lado PHP usava Laravel com Eloquent, PHP-FPM e OPcache.
 
 **Mediana de requisições por segundo em três medições de 30 segundos:**
 
@@ -153,84 +162,96 @@ A [primeira execução completa](benchmarks/2026-12-04/report.md) mediu `GET /ap
 | 64 | 5.973,24 | 345,15 |
 | 256 | 5.568,12 | 254,09 |
 
-As 18 medições passaram na validação de conteúdo, HTTP e socket: **1.439.176 requisições de verdade**. Nenhum erro foi promovido a ganho de desempenho.
+Foram **1.439.176 requisições**. As 18 medições passaram na validação de conteúdo, status HTTP e erros de conexão. Erro não entrou na conta como requisição bem-sucedida, por mais que isso ajudasse o gráfico.
 
-Esses resultados descrevem esta aplicação pequena em C e esta configuração de PHP-FPM. Não demonstram superioridade geral entre frameworks. A instância compartilhada do PostgreSQL tinha cota de 1 CPU e atingiu esse limite em uma observação durante o tráfego do C. Houve variação entre as repetições. [Dados brutos e limitações](benchmarks/2026-12-04/report.md).
+Os números valem para essas aplicações e essa configuração. O C implementa uma fração do que o Laravel oferece. O PostgreSQL compartilhado tinha limite de 1 CPU e chegou a esse limite em uma observação durante o tráfego do C. Também houve variação entre as rodadas. Os [dados brutos e as limitações](benchmarks/2026-12-04/report.md) estão publicados para quem quiser conferir.
 
-O marketing interpretou os resultados como autorização para encomendar moletons. A engenharia pediu outra medição.
+O marketing já queria imprimir “o framework mais rápido do mundo” numa camiseta. A engenharia pediu para ler o parágrafo anterior.
 
-### Rode sua própria discussão
+### Quer conferir na sua máquina?
 
 ```sh
 make bench
 ```
 
-A suíte executa as duas aplicações em sequência com **16 / 64 / 256 conexões**, **10 segundos de aquecimento** e **três medições de 30 segundos** por cenário. Reserve aproximadamente 12 minutos. Ela grava `results/<timestamp UTC>/report.md` com:
+A suíte roda um projeto de cada vez, alternando a ordem entre as repetições. São **16, 64 e 256 conexões**, **10 segundos de aquecimento** e **três medições de 30 segundos** por cenário. Leva cerca de 12 minutos.
+
+Cada execução gera `results/<timestamp UTC>/report.md`, com:
 
 - Média e mediana de requisições por segundo.
-- Latência média, mediana, p95 e p99 por rodada, além de agregações explicadas no resumo.
+- Latência média, mediana, p95 e p99 por rodada, com as regras de agregação explicadas no resumo.
 - Rodadas inválidas e contagem de erros.
-- Contagem de linhas do endpoint, incluindo os arquivos exatos usados na soma.
-- Arquivos ao lado com dados brutos, hashes dos fontes e registros da configuração do ambiente.
+- Quantidade de linhas dos arquivos que implementam o endpoint.
 
-A execução inicial arquivada é anterior à captura de p95. O p95 que faltava não foi reconstruído na base do sentimento. O script atual lê o p95 diretamente do histograma do wrk.
+Na mesma pasta ficam os dados brutos, os hashes dos fontes e a configuração do ambiente. O p95 vem direto do histograma do wrk. A execução inicial arquivada ainda não capturava essa medida; o campo ficou sem valor mesmo. Não completamos benchmark no chute.
 
-| Código da aplicação para `/api/users/1` | Linhas físicas | Linhas não vazias |
+Também contamos as linhas de rota, controller e model:
+
+| Código de `/api/users/1` | Linhas físicas | Linhas não vazias |
 |---|---:|---:|
 | Laravel C | 36 | 32 |
 | Laravel PHP | 54 | 45 |
 
-A contagem inclui os arquivos de rota, controller e model, inclusive os headers do C. Comentários e declarações entram na soma. O código compartilhado de framework, ORM e servidor, os testes e a infraestrutura ficam de fora nos dois lados. É uma comparação do código da aplicação, não uma afirmação de que implementamos o Laravel em 36 linhas de C.
+No C, os headers entram na soma. Comentários e declarações também contam. Ficam de fora, nos dois projetos, os testes, a infraestrutura e o código compartilhado de framework, ORM e servidor. São as linhas desses arquivos de aplicação, não um Laravel inteiro implementado em 36 linhas.
 
-[Metodologia do benchmark, regras de agregação e reprodução, em inglês](docs/BENCHMARKS.md).
+[Metodologia, regras de agregação e como reproduzir, em inglês](docs/BENCHMARKS.md).
 
-## Garantia de qualidade, contra todas as expectativas
+## E vocês testaram isso?
+
+Pior que sim.
 
 ```sh
 make smoke    # HTTP, escape JSON, atualizações no banco, indisponibilidade e recuperação
 make memory   # Imagem separada com sanitizers; as medições não usam sanitizers
 ```
 
-A suíte de integração e as verificações com AddressSanitizer, UndefinedBehaviorSanitizer e detecção de vazamentos passaram na revisão usada no primeiro benchmark completo. Conferimos os ponteiros antes de convidar os investidores.
+Na revisão do primeiro benchmark completo, passaram a suíte de integração e as verificações com AddressSanitizer, UndefinedBehaviorSanitizer e detecção de vazamentos. O teste de integração também derruba o PostgreSQL, confere o `503`, sobe o banco de novo e verifica a recuperação.
 
-Status suportados: `200`, `400` para IDs inválidos, `404` para rotas ou usuários inexistentes, `405` para métodos não suportados na rota e `503` para banco indisponível. Os IDs são inteiros positivos de 32 bits. A carga inicial contém 10.000 usuários porque um usuário só não era enterprise o suficiente.
+A carga inicial tem 10.000 usuários. Buscar só o Taylor já estava parecendo perseguição.
 
 [Comandos de desenvolvimento e compilação nativa, em inglês](docs/DEVELOPMENT.md).
 
-## Depoimentos de pessoas que não existem
+## Perguntas que vão aparecer na reunião
 
-> “Nossa stack finalmente está cheia. O debugger confirmou.”
-> — Um CTO imaginário
+**Isso está pronto para substituir o Laravel?**
 
-> “Migramos de PHP para C e viramos uma empresa de sistemas imediatamente.”
-> — Um fundador fictício atualizando a bio
+Está pronto para buscar um usuário. Vamos respeitar as etapas.
 
-> “Pedi um framework. Ganhei um aviso do compilador e participação societária.”
-> — Uma pessoa desenvolvedora sênior hipotética
+**Dá para adicionar outro endpoint?**
 
-## Roadmap
+Dá. Mas aí vamos precisar atualizar a apresentação inteira.
 
-1. Buscar um usuário.
-2. Medir o desempenho de buscar um usuário.
-3. Publicar um manifesto arquitetural sobre buscar um usuário.
-4. Adicionar um segundo endpoint depois que acabar o congelamento de contratações.
-5. Lançar Pointer Cloud. Cobrança por byte alocado. Liberar memória é recurso enterprise.
-6. Comprar o garbage collector e descontinuá-lo.
+**Quem aprovou fazer isso em C?**
 
-Só os dois primeiros são entregas de engenharia. O resto é um pedido de socorro à gestão de produto.
+Essa informação não consta no core dump.
 
-## Contribuindo
+**Por que tem IA envolvida?**
 
-Pull requests são bem-vindos. Mantenha a implementação pequena, as medições reproduzíveis e a confiança do README desproporcional. Novos recursos do ORM devem vir com testes e uma explicação de quem é dono da memória.
+Para ninguém precisar assumir a autoria sozinho.
 
-Por favor, leia o diff. O CTO fictício da seção anterior não está de plantão.
+## Próximos passos
 
-## Licença e créditos
+1. Buscar um usuário. Feito.
+2. Medir quanto tempo leva para buscar um usuário. Feito.
+3. Escrever um manifesto sobre a experiência de buscar um usuário. Em andamento.
+4. Entregar o segundo endpoint depois da próxima rodada de investimento.
+5. Lançar o Pointer Cloud: cobrança por byte alocado. Liberar memória só no plano enterprise.
+6. Comprar o garbage collector e encerrar as atividades dele para “simplificar o portfólio”.
 
-Código: [MIT](LICENSE). As dependências mantêm suas próprias licenças.
+Os dois primeiros itens existem. O restante precisa de alguém da gestão de produto para nos impedir.
 
-A ideia foi inspirada no [pihedy/laravel-cobol](https://github.com/pihedy/laravel-cobol). Dê uma estrela para aquele projeto se ele também fez você formular uma pergunta que deveria ter continuado retórica.
+## Quer participar dessa decisão?
 
-Laravel e os nomes do seu ecossistema pertencem aos respectivos titulares. Este é um projeto satírico independente, não um port oficial ou um produto endossado.
+Pull requests são bem-vindos. A ideia é manter o código pequeno, os testes reproduzíveis e o README muito mais empolgado do que a quantidade de funcionalidades justifica.
 
-**Laravel C. Faça algo maravilhoso. Depois lembre onde você alocou.**
+Se adicionar algo ao ORM, traga testes e explique quem libera a memória. “Achei que era você” não vale como estratégia de gerenciamento.
+
+## Licença e agradecimentos
+
+O código usa a licença [MIT](LICENSE). As dependências mantêm suas próprias licenças.
+
+A inspiração veio do [pihedy/laravel-cobol](https://github.com/pihedy/laravel-cobol). Passe lá e deixe uma estrela. Sem aquele projeto, talvez tivéssemos usado esse tempo para algo útil.
+
+Laravel e os nomes do seu ecossistema pertencem aos respectivos titulares. Este é um projeto satírico independente, sem vínculo oficial ou endosso dos responsáveis pelo Laravel.
+
+**Laravel C. Faça algo incrível. Depois veja quem vai dar `free()`.**
