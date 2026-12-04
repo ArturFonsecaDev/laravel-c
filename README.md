@@ -1,5 +1,7 @@
 # Laravel C
 
+**English** · [Português brasileiro](README.pt-BR.md)
+
 ### The PHP Framework. Without PHP. Or adult supervision.
 
 **Expressive routes. Fluent models. Undefined behavior with a product roadmap.**
