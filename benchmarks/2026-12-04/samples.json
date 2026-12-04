@@ -1,0 +1,596 @@
+[
+  {
+    "valid": true,
+    "returncode": 0,
+    "requests_per_second": 4885.29,
+    "requests": 146604,
+    "latency_ms": {
+      "50": 2.29,
+      "75": 11.78,
+      "90": 33.33,
+      "99": 52.6
+    },
+    "errors": {
+      "socket": 0,
+      "http": 0,
+      "validation": 0
+    },
+    "target": "laravel-c",
+    "concurrency": 16,
+    "repetition": 1,
+    "command": [
+      "wrk",
+      "-t2",
+      "-c16",
+      "-d30s",
+      "--timeout",
+      "5s",
+      "--latency",
+      "-s",
+      "/work/scripts/verify.lua",
+      "http://gateway:8080/api/users/1"
+    ],
+    "warmup_valid": true
+  },
+  {
+    "valid": true,
+    "returncode": 0,
+    "requests_per_second": 326.27,
+    "requests": 9802,
+    "latency_ms": {
+      "50": 49.78,
+      "75": 75.84,
+      "90": 90.11,
+      "99": 114.12
+    },
+    "errors": {
+      "socket": 0,
+      "http": 0,
+      "validation": 0
+    },
+    "target": "laravel-php",
+    "concurrency": 16,
+    "repetition": 1,
+    "command": [
+      "wrk",
+      "-t2",
+      "-c16",
+      "-d30s",
+      "--timeout",
+      "5s",
+      "--latency",
+      "-s",
+      "/work/scripts/verify.lua",
+      "http://gateway:8081/api/users/1"
+    ],
+    "warmup_valid": true
+  },
+  {
+    "valid": true,
+    "returncode": 0,
+    "requests_per_second": 347.87,
+    "requests": 10446,
+    "latency_ms": {
+      "50": 46.43,
+      "75": 70.09,
+      "90": 88.76,
+      "99": 110.13
+    },
+    "errors": {
+      "socket": 0,
+      "http": 0,
+      "validation": 0
+    },
+    "target": "laravel-php",
+    "concurrency": 16,
+    "repetition": 2,
+    "command": [
+      "wrk",
+      "-t2",
+      "-c16",
+      "-d30s",
+      "--timeout",
+      "5s",
+      "--latency",
+      "-s",
+      "/work/scripts/verify.lua",
+      "http://gateway:8081/api/users/1"
+    ],
+    "warmup_valid": true
+  },
+  {
+    "valid": true,
+    "returncode": 0,
+    "requests_per_second": 3960.24,
+    "requests": 118898,
+    "latency_ms": {
+      "50": 3.02,
+      "75": 11.86,
+      "90": 34.39,
+      "99": 54.33
+    },
+    "errors": {
+      "socket": 0,
+      "http": 0,
+      "validation": 0
+    },
+    "target": "laravel-c",
+    "concurrency": 16,
+    "repetition": 2,
+    "command": [
+      "wrk",
+      "-t2",
+      "-c16",
+      "-d30s",
+      "--timeout",
+      "5s",
+      "--latency",
+      "-s",
+      "/work/scripts/verify.lua",
+      "http://gateway:8080/api/users/1"
+    ],
+    "warmup_valid": true
+  },
+  {
+    "valid": true,
+    "returncode": 0,
+    "requests_per_second": 3651.24,
+    "requests": 109641,
+    "latency_ms": {
+      "50": 3.03,
+      "75": 15.32,
+      "90": 36.92,
+      "99": 55.85
+    },
+    "errors": {
+      "socket": 0,
+      "http": 0,
+      "validation": 0
+    },
+    "target": "laravel-c",
+    "concurrency": 16,
+    "repetition": 3,
+    "command": [
+      "wrk",
+      "-t2",
+      "-c16",
+      "-d30s",
+      "--timeout",
+      "5s",
+      "--latency",
+      "-s",
+      "/work/scripts/verify.lua",
+      "http://gateway:8080/api/users/1"
+    ],
+    "warmup_valid": true
+  },
+  {
+    "valid": true,
+    "returncode": 0,
+    "requests_per_second": 249.81,
+    "requests": 7508,
+    "latency_ms": {
+      "50": 70.55,
+      "75": 97.54,
+      "90": 104.97,
+      "99": 145.78
+    },
+    "errors": {
+      "socket": 0,
+      "http": 0,
+      "validation": 0
+    },
+    "target": "laravel-php",
+    "concurrency": 16,
+    "repetition": 3,
+    "command": [
+      "wrk",
+      "-t2",
+      "-c16",
+      "-d30s",
+      "--timeout",
+      "5s",
+      "--latency",
+      "-s",
+      "/work/scripts/verify.lua",
+      "http://gateway:8081/api/users/1"
+    ],
+    "warmup_valid": true
+  },
+  {
+    "valid": true,
+    "returncode": 0,
+    "requests_per_second": 3932.63,
+    "requests": 118161,
+    "latency_ms": {
+      "50": 11.79,
+      "75": 35.44,
+      "90": 57.32,
+      "99": 75.62
+    },
+    "errors": {
+      "socket": 0,
+      "http": 0,
+      "validation": 0
+    },
+    "target": "laravel-c",
+    "concurrency": 64,
+    "repetition": 1,
+    "command": [
+      "wrk",
+      "-t2",
+      "-c64",
+      "-d30s",
+      "--timeout",
+      "5s",
+      "--latency",
+      "-s",
+      "/work/scripts/verify.lua",
+      "http://gateway:8080/api/users/1"
+    ],
+    "warmup_valid": true
+  },
+  {
+    "valid": true,
+    "returncode": 0,
+    "requests_per_second": 242.23,
+    "requests": 7281,
+    "latency_ms": {
+      "50": 281.14,
+      "75": 367.49,
+      "90": 414.95,
+      "99": 468.2
+    },
+    "errors": {
+      "socket": 0,
+      "http": 0,
+      "validation": 0
+    },
+    "target": "laravel-php",
+    "concurrency": 64,
+    "repetition": 1,
+    "command": [
+      "wrk",
+      "-t2",
+      "-c64",
+      "-d30s",
+      "--timeout",
+      "5s",
+      "--latency",
+      "-s",
+      "/work/scripts/verify.lua",
+      "http://gateway:8081/api/users/1"
+    ],
+    "warmup_valid": true
+  },
+  {
+    "valid": true,
+    "returncode": 0,
+    "requests_per_second": 345.15,
+    "requests": 10374,
+    "latency_ms": {
+      "50": 188.1,
+      "75": 229.9,
+      "90": 283.76,
+      "99": 360.59
+    },
+    "errors": {
+      "socket": 0,
+      "http": 0,
+      "validation": 0
+    },
+    "target": "laravel-php",
+    "concurrency": 64,
+    "repetition": 2,
+    "command": [
+      "wrk",
+      "-t2",
+      "-c64",
+      "-d30s",
+      "--timeout",
+      "5s",
+      "--latency",
+      "-s",
+      "/work/scripts/verify.lua",
+      "http://gateway:8081/api/users/1"
+    ],
+    "warmup_valid": true
+  },
+  {
+    "valid": true,
+    "returncode": 0,
+    "requests_per_second": 6015.11,
+    "requests": 180734,
+    "latency_ms": {
+      "50": 7.45,
+      "75": 24.08,
+      "90": 44.92,
+      "99": 64.94
+    },
+    "errors": {
+      "socket": 0,
+      "http": 0,
+      "validation": 0
+    },
+    "target": "laravel-c",
+    "concurrency": 64,
+    "repetition": 2,
+    "command": [
+      "wrk",
+      "-t2",
+      "-c64",
+      "-d30s",
+      "--timeout",
+      "5s",
+      "--latency",
+      "-s",
+      "/work/scripts/verify.lua",
+      "http://gateway:8080/api/users/1"
+    ],
+    "warmup_valid": true
+  },
+  {
+    "valid": true,
+    "returncode": 0,
+    "requests_per_second": 5973.24,
+    "requests": 179460,
+    "latency_ms": {
+      "50": 7.31,
+      "75": 24.41,
+      "90": 45.02,
+      "99": 66.96
+    },
+    "errors": {
+      "socket": 0,
+      "http": 0,
+      "validation": 0
+    },
+    "target": "laravel-c",
+    "concurrency": 64,
+    "repetition": 3,
+    "command": [
+      "wrk",
+      "-t2",
+      "-c64",
+      "-d30s",
+      "--timeout",
+      "5s",
+      "--latency",
+      "-s",
+      "/work/scripts/verify.lua",
+      "http://gateway:8080/api/users/1"
+    ],
+    "warmup_valid": true
+  },
+  {
+    "valid": true,
+    "returncode": 0,
+    "requests_per_second": 477.15,
+    "requests": 14342,
+    "latency_ms": {
+      "50": 111.03,
+      "75": 160.9,
+      "90": 203.65,
+      "99": 306.0
+    },
+    "errors": {
+      "socket": 0,
+      "http": 0,
+      "validation": 0
+    },
+    "target": "laravel-php",
+    "concurrency": 64,
+    "repetition": 3,
+    "command": [
+      "wrk",
+      "-t2",
+      "-c64",
+      "-d30s",
+      "--timeout",
+      "5s",
+      "--latency",
+      "-s",
+      "/work/scripts/verify.lua",
+      "http://gateway:8081/api/users/1"
+    ],
+    "warmup_valid": true
+  },
+  {
+    "valid": true,
+    "returncode": 0,
+    "requests_per_second": 6227.82,
+    "requests": 187413,
+    "latency_ms": {
+      "50": 37.58,
+      "75": 73.44,
+      "90": 106.86,
+      "99": 181.61
+    },
+    "errors": {
+      "socket": 0,
+      "http": 0,
+      "validation": 0
+    },
+    "target": "laravel-c",
+    "concurrency": 256,
+    "repetition": 1,
+    "command": [
+      "wrk",
+      "-t2",
+      "-c256",
+      "-d30s",
+      "--timeout",
+      "5s",
+      "--latency",
+      "-s",
+      "/work/scripts/verify.lua",
+      "http://gateway:8080/api/users/1"
+    ],
+    "warmup_valid": true
+  },
+  {
+    "valid": true,
+    "returncode": 0,
+    "requests_per_second": 254.09,
+    "requests": 7646,
+    "latency_ms": {
+      "50": 956.95,
+      "75": 1190.0,
+      "90": 1370.0,
+      "99": 1690.0
+    },
+    "errors": {
+      "socket": 0,
+      "http": 0,
+      "validation": 0
+    },
+    "target": "laravel-php",
+    "concurrency": 256,
+    "repetition": 1,
+    "command": [
+      "wrk",
+      "-t2",
+      "-c256",
+      "-d30s",
+      "--timeout",
+      "5s",
+      "--latency",
+      "-s",
+      "/work/scripts/verify.lua",
+      "http://gateway:8081/api/users/1"
+    ],
+    "warmup_valid": true
+  },
+  {
+    "valid": true,
+    "returncode": 0,
+    "requests_per_second": 226.47,
+    "requests": 6817,
+    "latency_ms": {
+      "50": 1110.0,
+      "75": 1300.0,
+      "90": 1530.0,
+      "99": 1720.0
+    },
+    "errors": {
+      "socket": 0,
+      "http": 0,
+      "validation": 0
+    },
+    "target": "laravel-php",
+    "concurrency": 256,
+    "repetition": 2,
+    "command": [
+      "wrk",
+      "-t2",
+      "-c256",
+      "-d30s",
+      "--timeout",
+      "5s",
+      "--latency",
+      "-s",
+      "/work/scripts/verify.lua",
+      "http://gateway:8081/api/users/1"
+    ],
+    "warmup_valid": true
+  },
+  {
+    "valid": true,
+    "returncode": 0,
+    "requests_per_second": 4931.88,
+    "requests": 148421,
+    "latency_ms": {
+      "50": 55.73,
+      "75": 89.89,
+      "90": 116.62,
+      "99": 191.6
+    },
+    "errors": {
+      "socket": 0,
+      "http": 0,
+      "validation": 0
+    },
+    "target": "laravel-c",
+    "concurrency": 256,
+    "repetition": 2,
+    "command": [
+      "wrk",
+      "-t2",
+      "-c256",
+      "-d30s",
+      "--timeout",
+      "5s",
+      "--latency",
+      "-s",
+      "/work/scripts/verify.lua",
+      "http://gateway:8080/api/users/1"
+    ],
+    "warmup_valid": true
+  },
+  {
+    "valid": true,
+    "returncode": 0,
+    "requests_per_second": 5568.12,
+    "requests": 167574,
+    "latency_ms": {
+      "50": 46.13,
+      "75": 84.23,
+      "90": 123.79,
+      "99": 201.02
+    },
+    "errors": {
+      "socket": 0,
+      "http": 0,
+      "validation": 0
+    },
+    "target": "laravel-c",
+    "concurrency": 256,
+    "repetition": 3,
+    "command": [
+      "wrk",
+      "-t2",
+      "-c256",
+      "-d30s",
+      "--timeout",
+      "5s",
+      "--latency",
+      "-s",
+      "/work/scripts/verify.lua",
+      "http://gateway:8080/api/users/1"
+    ],
+    "warmup_valid": true
+  },
+  {
+    "valid": true,
+    "returncode": 0,
+    "requests_per_second": 267.83,
+    "requests": 8054,
+    "latency_ms": {
+      "50": 922.79,
+      "75": 1140.0,
+      "90": 1420.0,
+      "99": 1680.0
+    },
+    "errors": {
+      "socket": 0,
+      "http": 0,
+      "validation": 0
+    },
+    "target": "laravel-php",
+    "concurrency": 256,
+    "repetition": 3,
+    "command": [
+      "wrk",
+      "-t2",
+      "-c256",
+      "-d30s",
+      "--timeout",
+      "5s",
+      "--latency",
+      "-s",
+      "/work/scripts/verify.lua",
+      "http://gateway:8081/api/users/1"
+    ],
+    "warmup_valid": true
+  }
+]

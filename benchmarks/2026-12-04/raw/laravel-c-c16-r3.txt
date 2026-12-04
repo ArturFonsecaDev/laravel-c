@@ -1,0 +1,14 @@
+Running 30s test @ http://gateway:8080/api/users/1
+  2 threads and 16 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    10.79ms   14.73ms  69.56ms   82.20%
+    Req/Sec     1.84k     1.14k    9.18k    91.00%
+  Latency Distribution
+     50%    3.03ms
+     75%   15.32ms
+     90%   36.92ms
+     99%   55.85ms
+  109641 requests in 30.03s, 23.53MB read
+Requests/sec:   3651.24
+Transfer/sec:    802.28KB
+Validation errors: 0

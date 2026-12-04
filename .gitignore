@@ -1,0 +1,14 @@
+/build/
+/artisan
+/results/*
+!/results/.gitkeep
+/baseline/laravel/vendor/
+/baseline/laravel/storage/
+/baseline/laravel/bootstrap/cache/
+__pycache__/
+.env
+
+# Local agent and credential directories
+.agents/
+.aws/
+.codex/

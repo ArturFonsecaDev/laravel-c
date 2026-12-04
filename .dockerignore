@@ -1,0 +1,12 @@
+.git
+.agents
+.aws
+.codex
+build
+artisan
+results
+**/vendor
+**/__pycache__
+.env
+**/storage
+**/bootstrap/cache

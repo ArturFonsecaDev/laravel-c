@@ -1,0 +1,2 @@
+# Preserve native wrk output, including its trailing spaces.
+benchmarks/**/raw/*.txt -whitespace
