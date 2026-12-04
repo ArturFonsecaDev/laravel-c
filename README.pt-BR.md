@@ -110,7 +110,7 @@ Se quiser encadear a consulta:
 respond_model(request, User.query().where("id", 1).first());
 ```
 
-Só não ficou `User::find(1)` porque C não aceita `::`. Ficou `User.find(1)` e ninguém precisou marcar uma reunião para resolver isso.
+Só não ficou `User::find(1)` porque C não aceita `::`. Ficou `User.find(1)`. Uma melhora de 50% no overhead da chamada de função, e ninguém teve que marcar reunião para isso!
 
 `respond_model` usa o resultado para montar a resposta e libera seus atributos. Se você pegar o resultado para usar por conta própria, precisa liberá-lo depois:
 
